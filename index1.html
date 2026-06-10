@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Privacidad y Seguridad en Redes Sociales</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#ffd1dc,#ffb6c1,#ff69b4,#c71585);
+min-height:100vh;
+color:white;
+overflow-x:hidden;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+padding:15px;
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(15px);
+z-index:1000;
+}
+
+nav ul{
+display:flex;
+justify-content:center;
+gap:25px;
+list-style:none;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-weight:bold;
+transition:.3s;
+}
+
+nav a:hover{
+color:#fff0f5;
+transform:scale(1.1);
+}
+
+.hero{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:4rem;
+font-weight:800;
+text-shadow:0 0 20px rgba(255,255,255,.5);
+}
+
+.hero p{
+font-size:1.3rem;
+max-width:800px;
+margin:auto;
+margin-top:20px;
+}
+
+.btn{
+display:inline-block;
+margin-top:25px;
+padding:15px 35px;
+background:white;
+color:#c71585;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.section-title{
+text-align:center;
+font-size:2.5rem;
+margin:50px 0;
+}
+
+.cards{
+width:90%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(10px);
+padding:25px;
+border-radius:25px;
+cursor:pointer;
+transition:.4s;
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.card:hover{
+transform:translateY(-10px) scale(1.03);
+}
+
+.card h2{
+margin-bottom:15px;
+}
+
+.stats{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+margin:60px;
+}
+
+.stat{
+background:rgba(255,255,255,.15);
+padding:25px;
+border-radius:25px;
+width:250px;
+text-align:center;
+}
+
+.stat h2{
+font-size:3rem;
+}
+
+.timeline{
+width:90%;
+margin:auto;
+}
+
+.event{
+background:rgba(255,255,255,.15);
+margin:20px 0;
+padding:20px;
+border-left:5px solid white;
+border-radius:15px;
+}
+
+.faq{
+width:90%;
+margin:auto;
+padding-bottom:50px;
+}
+
+details{
+background:rgba(255,255,255,.15);
+padding:15px;
+border-radius:15px;
+margin:10px 0;
+}
+
+.links{
+width:90%;
+margin:auto;
+text-align:center;
+}
+
+.links a{
+display:block;
+margin:10px;
+padding:15px;
+background:white;
+color:#c71585;
+text-decoration:none;
+border-radius:15px;
+font-weight:bold;
+}
+
+footer{
+padding:40px;
+text-align:center;
+font-weight:bold;
+}
+.qr-section{
+
+width:90%;
+margin:60px auto;
+text-align:center;
+
+background:rgba(255,255,255,.15);
+
+backdrop-filter:blur(15px);
+
+padding:40px;
+
+border-radius:30px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+
+}
+
+.qr-section h1{
+
+font-size:2.5rem;
+margin-bottom:20px;
+
+}
+
+.qr{
+
+width:300px;
+background:white;
+padding:15px;
+border-radius:20px;
+transition:.4s;
+
+}
+
+.qr:hover{
+
+transform:scale(1.05);
+
+box-shadow:0 0 25px white;
+
+}
+
+.btn-web{
+
+display:inline-block;
+
+padding:15px 35px;
+
+background:white;
+
+color:#c71585;
+
+text-decoration:none;
+
+font-weight:bold;
+
+border-radius:50px;
+
+transition:.3s;
+
+}
+
+.btn-web:hover{
+
+transform:scale(1.1);
+
+background:#fff0f5;
+
+}
+
+.url{
+
+margin-top:15px;
+font-size:18px;
+font-weight:bold;
+
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.8);
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.modal-content{
+background:white;
+color:black;
+width:90%;
+max-width:900px;
+padding:30px;
+border-radius:20px;
+animation:zoom .3s;
+}
+
+@keyframes zoom{
+from{
+transform:scale(.4);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+.close{
+float:right;
+font-size:35px;
+cursor:pointer;
+color:red;
+}
+
+.top{
+position:fixed;
+right:20px;
+bottom:20px;
+width:60px;
+height:60px;
+border:none;
+border-radius:50%;
+background:white;
+color:#c71585;
+font-size:25px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+<li><a href="#info">Información</a></li>
+<li><a href="#riesgos">Riesgos</a></li>
+<li><a href="#casos">Casos</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+
+<div>
+
+<h1>🔒 Privacidad y Seguridad en Redes Sociales</h1>
+
+<p>
+Aprende a proteger tu información personal,
+evitar fraudes digitales y navegar de forma segura.
+</p>
+
+<a href="#info" class="btn">Explorar</a>
+
+</div>
+
+</section>
+
+<h1 class="section-title" id="info">Información Importante</h1>
+
+<div class="cards">
+
+<div class="card" onclick="abrir(this)">
+<h2>🛡️ ¿Qué es la Privacidad?</h2>
+<p>
+La privacidad es el derecho que tiene cada persona
+a controlar quién puede acceder a su información.
+</p>
+</div>
+
+<div class="card" onclick="abrir(this)">
+<h2>⚠️ Riesgos en Redes Sociales</h2>
+<p>
+Phishing, robo de identidad, malware,
+fraudes y ciberacoso.
+</p>
+</div>
+
+<div class="card" onclick="abrir(this)">
+<h2>🔐 Cómo Protegerte</h2>
+<p>
+Usa contraseñas fuertes, doble autenticación
+y configura correctamente la privacidad.
+</p>
+</div>
+
+<div class="card" onclick="abrir(this)">
+<h2>⚖️ Consecuencias Legales</h2>
+<p>
+El robo de identidad y la difusión
+de datos personales pueden ser delitos.
+</p>
+</div>
+
+<div class="card" onclick="abrir(this)">
+<h2>📱 Caso Real</h2>
+<p>
+Cambridge Analytica utilizó datos de millones
+de usuarios sin consentimiento.
+</p>
+</div>
+
+<div class="card" onclick="abrir(this)">
+<h2>🚨 Qué hacer si te hackean</h2>
+<p>
+Cambia contraseñas, activa 2FA
+y reporta la cuenta.
+</p>
+</div>
+
+</div>
+
+<h1 class="section-title">📊 Datos Impactantes</h1>
+
+<div class="stats">
+
+<div class="stat">
+<h2 id="n1">0</h2>
+<p>Millones afectados</p>
+</div>
+
+<div class="stat">
+<h2 id="n2">0</h2>
+<p>% usan redes sociales</p>
+</div>
+
+<div class="stat">
+<h2 id="n3">0</h2>
+<p>% ataques phishing</p>
+</div>
+
+</div>
+
+<h1 class="section-title" id="casos">📜 Casos Reales</h1>
+
+<div class="timeline">
+
+<div class="event">
+2018 - Escándalo Cambridge Analytica.
+</div>
+
+<div class="event">
+2020 - Aumento mundial de ataques phishing.
+</div>
+
+<div class="event">
+2024 - Incremento del robo de identidad digital.
+</div>
+
+</div>
+
+<!-- ENLACES OFICIALES -->
+<h1 class="section-title">🌐 Enlaces Oficiales</h1>
+
+<div class="links">
+
+<a href="https://www.inai.org.mx" target="_blank">INAI</a>
+
+<a href="https://www.gob.mx/gncertmx" target="_blank">
+Policía Cibernética
+</a>
+
+<a href="https://safety.google" target="_blank">
+Google Safety Center
+</a>
+
+<a href="https://privacycenter.instagram.com" target="_blank">
+Meta Privacy Center
+</a>
+
+</div>
+
+<!-- AQUI PEGA EL QR -->
+
+<section class="qr-section">
+
+<h1>📲 Accede a Nuestro Sitio</h1>
+
+<p>
+Escanea el código QR o entra mediante el enlace.
+</p>
+
+<img
+src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=http://128.4.1.223/landa/index1.html"
+alt="QR Página Web"
+class="qr">
+
+<br><br>
+
+<a href="http://128.4.1.223/landa/index1.html"
+target="_blank"
+class="btn-web">
+
+🚀 Entrar al Sitio Web
+
+</a>
+
+<p class="url">
+http://128.4.1.223/landa/index1.html
+</p>
+
+</section>
+
+<!-- FAQ -->
+
+<h1 class="section-title" id="faq">
+❓ Preguntas Frecuentes
+</h1>
+
+<div class="faq">
+
+<details>
+<summary>¿Qué es el phishing?</summary>
+Intento de robo de información mediante engaños.
+</details>
+
+<details>
+<summary>¿Cómo proteger mi cuenta?</summary>
+Usando contraseñas fuertes y verificación en dos pasos.
+</details>
+
+
+<footer>
+
+Privacidad y Seguridad en Redes Sociales © 2025
+
+</footer>
+
+<button class="top" onclick="window.scrollTo(0,0)">
+↑
+</button>
+
+<div class="modal" id="modal">
+
+<div class="modal-content">
+
+<span class="close" onclick="cerrar()">
+&times;
+</span>
+
+<div id="contenido"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function abrir(card){
+
+document.getElementById("contenido").innerHTML =
+card.innerHTML +
+"<hr><br><p>Investiga más utilizando los enlaces oficiales disponibles en esta página.</p>";
+
+document.getElementById("modal").style.display="flex";
+
+}
+
+function cerrar(){
+
+document.getElementById("modal").style.display="none";
+
+}
+
+function contador(id,max){
+
+let n=0;
+
+let i=setInterval(()=>{
+
+n++;
+
+document.getElementById(id).innerHTML=n;
+
+if(n>=max){
+
+clearInterval(i);
+
+}
+
+},20);
+
+}
+
+contador("n1",87);
+contador("n2",96);
+contador("n3",80);
+
+</script>
+
+</body>
+</html>
