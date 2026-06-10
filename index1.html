@@ -9,7 +9,35 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+.stars{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-2;
+}
 
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+0%,100%{
+opacity:.2;
+transform:scale(1);
+}
+50%{
+opacity:1;
+transform:scale(2);
+}
+}
 *{
 margin:0;
 padding:0;
@@ -17,14 +45,120 @@ box-sizing:border-box;
 font-family:'Poppins',sans-serif;
 scroll-behavior:smooth;
 }
-
+/* Fondo animado */
 body{
-background:linear-gradient(135deg,#ffd1dc,#ffb6c1,#ff69b4,#c71585);
-min-height:100vh;
-color:white;
-overflow-x:hidden;
+background:linear-gradient(-45deg,#ff9ecf,#ff69b4,#c71585,#8a2be2);
+background-size:400% 400%;
+animation:fondo 12s ease infinite;
 }
 
+@keyframes fondo{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* Burbujas flotantes */
+.bubble{
+position:fixed;
+bottom:-100px;
+border-radius:50%;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(5px);
+animation:subir linear infinite;
+z-index:-1;
+}
+
+@keyframes subir{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+/* Efecto de brillo en tarjetas */
+.card{
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:"";
+position:absolute;
+top:-100%;
+left:-100%;
+width:200%;
+height:200%;
+background:linear-gradient(
+45deg,
+transparent,
+rgba(255,255,255,.25),
+transparent
+);
+transform:rotate(45deg);
+transition:.8s;
+}
+
+.card:hover{
+transform:
+perspective(1000px)
+rotateX(5deg)
+rotateY(-5deg)
+translateY(-15px);
+
+box-shadow:
+0 20px 40px rgba(0,0,0,.3);
+
+}
+
+/* Animación de aparición */
+.card,
+.stat,
+.event,
+.qr-section{
+opacity:0;
+transform:translateY(50px);
+animation:aparecer 1s forwards;
+}
+
+@keyframes aparecer{
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* Botón flotante mejorado */
+.top{
+box-shadow:0 0 20px rgba(255,255,255,.7);
+transition:.4s;
+}
+
+.top:hover{
+transform:scale(1.1);
+box-shadow:0 0 35px white;
+}
+
+/* Hero más llamativo */
+.hero h1{
+animation:flotar 3s ease-in-out infinite;
+}
+
+@keyframes flotar{
+0%,100%{
+transform:translateY(0);
+}
+50%{
+transform:translateY(-15px);
+}
+}
 nav{
 position:fixed;
 top:0;
@@ -325,12 +459,225 @@ color:#c71585;
 font-size:25px;
 cursor:pointer;
 }
+.titulo-neon{
+font-size:4rem;
+text-shadow:
+0 0 10px white,
+0 0 20px #ff69b4,
+0 0 40px #ff69b4,
+0 0 80px #ff69b4;
+animation:latido 2s infinite;
+}
 
+@keyframes latido{
+0%,100%{
+transform:scale(1);
+}
+50%{
+transform:scale(1.03);
+}
+}body::after{
+content:"";
+position:fixed;
+width:20px;
+height:20px;
+border-radius:50%;
+background:rgba(255,255,255,.4);
+pointer-events:none;
+transform:translate(-50%,-50%);
+backdrop-filter:blur(5px);
+}
+
+.cursor{
+position:fixed;
+width:25px;
+height:25px;
+background:rgba(255,255,255,.4);
+border-radius:50%;
+pointer-events:none;
+backdrop-filter:blur(5px);
+transform:translate(-50%,-50%);
+z-index:99999;
+transition:.05s;
+}
+.card::after{
+
+content:"";
+
+position:absolute;
+
+inset:-2px;
+
+border-radius:25px;
+
+background:linear-gradient(
+45deg,
+#ff69b4,
+#ffffff,
+#ff69b4
+);
+
+z-index:-1;
+
+background-size:300% 300%;
+
+animation:borde 5s linear infinite;
+
+}
+
+@keyframes borde{
+
+0%{
+background-position:0%;
+}
+
+100%{
+background-position:300%;
+}
+
+}
+.glow{
+
+position:fixed;
+
+border-radius:50%;
+
+filter:blur(100px);
+
+opacity:.3;
+
+z-index:-3;
+
+animation:mover 20s infinite alternate;
+
+}
+
+.glow1{
+
+width:300px;
+
+height:300px;
+
+background:#ff69b4;
+
+top:10%;
+
+left:10%;
+
+}
+
+.glow2{
+
+width:400px;
+
+height:400px;
+
+background:#8a2be2;
+
+bottom:10%;
+
+right:10%;
+
+}
+
+@keyframes mover{
+
+to{
+transform:translate(100px,-50px);
+}
+
+}
+.btn,
+.btn-web{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.btn::before,
+.btn-web::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-100%;
+
+width:100%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.5),
+
+transparent
+
+);
+
+transition:.8s;
+
+}
+
+.btn:hover::before,
+.btn-web:hover::before{
+
+left:100%;
+
+}
+.flecha{
+
+font-size:40px;
+
+margin-top:40px;
+
+animation:bajar 2s infinite;
+
+}
+
+@keyframes bajar{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(20px);
+}
+
+}
+.cursor{
+
+width:30px;
+
+height:30px;
+
+border:2px solid white;
+
+background:transparent;
+
+box-shadow:0 0 20px white;
+
+}
 </style>
 </head>
 
 <body>
-
+<div class="flecha">
+</div>
+<div class="glow glow1"></div>
+<div class="glow glow2"></div>
+<div class="stars"></div>
 <nav>
 <ul>
 <li><a href="#info">Información</a></li>
@@ -344,8 +691,9 @@ cursor:pointer;
 
 <div>
 
-<h1>🔒 Privacidad y Seguridad en Redes Sociales</h1>
-
+<h1 class="titulo-neon" onclick="fiesta()">
+🔒 Privacidad y Seguridad en Redes Sociales
+</h1>
 <p>
 Aprende a proteger tu información personal,
 evitar fraudes digitales y navegar de forma segura.
@@ -482,13 +830,13 @@ Escanea el código QR o entra mediante el enlace.
 </p>
 
 <img
-src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=http://192.168.1.73/24/landa/index1.html"
+src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=http://192.168.1.73/landa/index1.html"
 alt="QR Página Web"
 class="qr">
 
 <br><br>
 
-<a href="http://192.168.1.73/24/landa/index1.html"
+<a href="http://192.168.1.73/landa/index1.html"
 target="_blank"
 class="btn-web">
 
@@ -520,13 +868,15 @@ Intento de robo de información mediante engaños.
 Usando contraseñas fuertes y verificación en dos pasos.
 </details>
 
+</div>
+
 <footer>
 
-Privacidad y Seguridad en Redes Sociales © 2025
+Privacidad y Seguridad en Redes Sociales © 2026
 
 </footer>
 
-<button class="top" onclick="window.scrollTo(0,0)">
+<button class="top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
 ↑
 </button>
 
@@ -587,6 +937,108 @@ contador("n2",96);
 contador("n3",80);
 
 </script>
+<script>
 
+for(let i=0;i<25;i++){
+
+let bubble=document.createElement("div");
+
+bubble.className="bubble";
+
+bubble.style.left=Math.random()*100+"vw";
+
+bubble.style.width=(Math.random()*80+20)+"px";
+
+bubble.style.height=bubble.style.width;
+
+bubble.style.animationDuration=
+(Math.random()*15+10)+"s";
+
+bubble.style.animationDelay=
+Math.random()*5+"s";
+
+document.body.appendChild(bubble);
+
+}
+
+</script>
+<script>
+
+const stars=document.querySelector(".stars");
+
+for(let i=0;i<120;i++){
+
+const star=document.createElement("div");
+
+star.className="star";
+
+star.style.left=Math.random()*100+"%";
+
+star.style.top=Math.random()*100+"%";
+
+star.style.animationDelay=Math.random()*3+"s";
+
+stars.appendChild(star);
+
+}
+
+</script>
+<script>
+
+function fiesta(){
+
+for(let i=0;i<80;i++){
+
+let confeti=document.createElement("div");
+
+confeti.style.position="fixed";
+
+confeti.style.left=Math.random()*100+"vw";
+
+confeti.style.top="-20px";
+
+confeti.style.width="10px";
+
+confeti.style.height="10px";
+
+confeti.style.background=
+`hsl(${Math.random()*360},100%,70%)`;
+
+confeti.style.zIndex="9999";
+
+confeti.style.borderRadius="50%";
+
+document.body.appendChild(confeti);
+
+confeti.animate([
+
+{
+transform:"translateY(0)"
+},
+
+{
+transform:
+`translateY(${window.innerHeight}px)
+rotate(720deg)`
+
+}
+
+],{
+
+duration:3000
+
+});
+
+setTimeout(()=>{
+
+confeti.remove();
+
+},3000);
+
+}
+
+}
+
+</script>
 </body>
 </html>
